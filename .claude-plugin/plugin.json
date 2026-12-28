@@ -1,0 +1,24 @@
+{
+  "name": "brandit",
+  "version": "2.3.0",
+  "description": "Create a complete brand world and production-ready brand style guide from scratch or by documenting an existing brand — foundation, world building, logo, colour, typography, voice, imagery, motion, accessibility, tokens, and governance.",
+  "author": {
+    "name": "Sahejvir Singh",
+    "url": "https://github.com/sahejvirsingh"
+  },
+  "homepage": "https://github.com/sahejvirsingh/brandit",
+  "repository": "https://github.com/sahejvirsingh/brandit",
+  "license": "MIT",
+  "keywords": [
+    "branding",
+    "brand-guidelines",
+    "style-guide",
+    "worldbuilding",
+    "design-system",
+    "design-tokens",
+    "skills"
+  ],
+  "skills": [
+    "./skills/brandit"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "brandit-skill",
+  "version": "2.3.0",
+  "private": true,
+  "description": "Agent skill for building complete brand worlds and production-ready brand style guides",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahejvirsingh/brandit"
+  },
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check-frontmatter.mjs && node scripts/sync-plugin-version.mjs --check",
+    "check-frontmatter": "node scripts/check-frontmatter.mjs",
+    "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
+    "sync-version": "node scripts/sync-plugin-version.mjs"
+  }
+}

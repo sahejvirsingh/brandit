@@ -1,0 +1,26 @@
+{
+  "name": "sahejvirsingh",
+  "owner": {
+    "name": "Sahejvir Singh",
+    "url": "https://github.com/sahejvirsingh"
+  },
+  "description": "Brandit — an agent skill for building defensible brand worlds and production-ready brand style guides.",
+  "plugins": [
+    {
+      "name": "brandit",
+      "source": "./",
+      "version": "2.3.0",
+      "description": "Create a complete brand world and production-ready brand style guide (multi-page site, Markdown, PDF, design tokens, and one-page quick reference).",
+      "category": "design",
+      "keywords": [
+        "branding",
+        "brand-guidelines",
+        "style-guide",
+        "worldbuilding",
+        "design-system",
+        "design-tokens",
+        "skills"
+      ]
+    }
+  ]
+}
