@@ -1,7 +1,5 @@
 # Brandit
 
-[![skills.sh](https://skills.sh/b/sahejvirsingh/brandit)](https://skills.sh/sahejvirsingh/brandit)
-
 An agent skill for building complete **brand worlds** and **production-ready brand style guides**—from scratch, by documenting an existing brand, or during a refresh.
 
 A brand is not a logo slapped onto a white-label product. When AI automates everything digital and factories commoditize physical goods, **world building is your only durable moat**. Brandit walks you one decision at a time through strategy, brand world building, visual identity, voice, accessibility, and governance—then builds a multi-page HTML site, a single-file guide, a print-ready PDF, design tokens, and a one-page quick reference.
