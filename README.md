@@ -105,7 +105,7 @@ Brandit solves both in one cohesive workflow:
 | 3b | **Brand World Building** (16 pillars: contradiction premise, archetypes, hierarchy, barriers, lingo, rituals, shaming, mechanics, chance, everyday, borrowed credibility, lore, forking, tech, eras) | [01b-worldbuilding.md](./skills/brandit/references/01b-worldbuilding.md) |
 | 4 | **Logo System** (lockups, clear space, min sizes, colour versions, misuse, co-branding) | [02-logo.md](./skills/brandit/references/02-logo.md) |
 | 5 | **Colour System** (palette, specs, proportions, tints, WCAG contrast, UI states) | [03-colour.md](./skills/brandit/references/03-colour.md) |
-| 6 | **Typography** (typefaces, roles, fallbacks, licences, scale, typesetting rules) | [04-typography.md](./skills/brandit/references/04-typography.md) |
+| 6 | **Typography** (selection by brand/product archetype, 28-face catalog, roles & pairings, fallbacks, licences, scale, typesetting rules) | [04-typography.md](./skills/brandit/references/04-typography.md) |
 | 7 | **Voice, Tone & Editorial** (voice traits, tone map, before/after, insider lingo, AI guardrails) | [05-voice-editorial.md](./skills/brandit/references/05-voice-editorial.md) |
 | 8–11 | **Imagery, Motion, Digital/Social & Applications** (optional by scope) | [06–09 references](./skills/brandit/references/) |
 | 12–13 | **Legal, Governance & Accessibility** | [10](./skills/brandit/references/10-legal-assets-governance.md) & [11](./skills/brandit/references/11-accessibility.md) |

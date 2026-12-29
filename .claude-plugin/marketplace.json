@@ -9,7 +9,7 @@
     {
       "name": "brandit",
       "source": "./",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Create a complete brand world and production-ready brand style guide (multi-page site, Markdown, PDF, design tokens, and one-page quick reference).",
       "category": "design",
       "keywords": [

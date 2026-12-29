@@ -86,6 +86,16 @@ standards.
     logos appear frequently so accents (`≤ 10%`) never clash.
 
 ## Typography
+- **Emotional fit by classification:** Typography is a brand's visual
+  handshake — serifs signal tradition, authority, and craftsmanship (with
+  high-contrast Didones reserved strictly for luxury display); sans serifs
+  signal modernity, clarity, and approachability; slab serifs bridge warmth and
+  structural authority; condensed/heavy display faces signal bold impact in
+  tight banner or poster spaces.
+- **Role-disciplined pairing & platform checks:** Pair contrasting roles
+  (expressive display/headline + legible screen workhorse body), never force
+  high-contrast or condensed display faces into small body copy, test across
+  web/mobile/print, and verify commercial licensing upfront.
 - **Print vs web tracking:** Tighten tracking slightly on display headlines
   (`-0.02em`) and adjust optical weight on light vs dark backgrounds.
 - **Print vs digital type split:** Keep one system where possible, or document

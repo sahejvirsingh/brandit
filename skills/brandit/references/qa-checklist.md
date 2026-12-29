@@ -49,6 +49,7 @@ Then verify every remaining manual item below, or record it as a `{{TODO: …}}`
 - [ ] A system-font fallback is named for Docs/Slides/email.
 - [ ] Type scale gives size, line-height, weight and tracking for every level from display to caption.
 - [ ] Typesetting rules: case, alignment, line length, all-caps rule, no faux styles.
+- [ ] Every CSS weight used (`400`/`500`/`600`/`700`) is natively shipped by the chosen font AND loaded in `font_css` / `@font-face`, with `font-synthesis: none` enforced (zero blurred faux-bold pixels at 11–14 px on light or dark surfaces; single-weight display fonts locked to `400`).
 
 ## Voice and editorial
 - [ ] Voice traits have "we are / we are not / sounds like" examples.

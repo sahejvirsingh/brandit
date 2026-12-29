@@ -2,7 +2,7 @@
 name: brandit
 description: Create a complete brand style guide and brand world (brand guidelines, brand book, brand standards, style guide) from scratch or by documenting an existing brand — foundation, world building (premise contradiction, archetypes, hierarchy, rituals, lingo, lore, credibility), logo, colour, typography, voice, editorial, imagery, motion, digital/social, applications, accessibility, legal and governance — and publish it as a multi-page HTML site, a single Markdown file, a PDF and a one-page quick reference. Use when the user says "brandit", "brand guidelines", "brand style guide", "brand book", "brand standards", "style guide", "brand manual", "brand kit", "document our brand", "codify our brand", "build a brand", or wants designers, writers and partners to apply the brand without asking.
 metadata:
-  version: 2.3.0
+  version: 2.4.0
 ---
 
 # brandit
@@ -54,7 +54,7 @@ examples. Read the reference **before** starting that step.
 | 3b | **Brand world building** *(recommended for new brands & refreshes; optional for pure documentation)*: premise contradiction, characters/archetypes, hierarchy & frame of reference, entry/exit friction, insider lingo, rituals & shaming, mechanics, chance, everyday, borrowed credibility, 3-tier lore, forking, technology, eras | [01b-worldbuilding.md](references/01b-worldbuilding.md) |
 | 4 | **Logo:** system, construction, clear space, minimum size, colour versions, placement, misuse, co-branding | [02-logo.md](references/02-logo.md) |
 | 5 | **Colour:** palette, names, full specs, proportions, tints, accessibility, functional colours | [03-colour.md](references/03-colour.md) |
-| 6 | **Typography:** typefaces, roles, fallbacks, licences, scale, typesetting rules | [04-typography.md](references/04-typography.md) |
+| 6 | **Typography:** selection by brand/product archetype, 28-face reference catalog, roles & pairings, fallbacks, licences, scale, typesetting rules | [04-typography.md](references/04-typography.md) |
 | 7 | **Voice, tone and editorial:** voice traits, tone map, before/after, channel rules, grammar, word list | [05-voice-editorial.md](references/05-voice-editorial.md) |
 | 8 | **Imagery:** photography, illustration, iconography, graphic elements | [06-imagery.md](references/06-imagery.md) |
 | 9 | **Motion** (optional) | [07-motion.md](references/07-motion.md) |

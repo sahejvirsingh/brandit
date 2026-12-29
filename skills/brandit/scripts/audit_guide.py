@@ -16,6 +16,102 @@ from pathlib import Path
 PLACEHOLDER_RE = re.compile(r"\{\{([^}]+)\}\}")
 HEX_RE = re.compile(r"#([0-9a-fA-F]{6})\b")
 
+# Known Google Fonts with restricted native weight ranges (prevent faux bold)
+KNOWN_FONT_WEIGHTS: dict[str, set[int]] = {
+    "instrument serif": {400},
+    "bebas neue": {400},
+    "archivo black": {400},
+    "ramaraja": {400},
+    "tenor sans": {400},
+    "gfs didot": {400},
+    "anton": {400},
+    "dm mono": {300, 400, 500},
+    "space mono": {400, 700},
+    "ibm plex mono": {100, 200, 300, 400, 500, 600, 700},
+    "jetbrains mono": {100, 200, 300, 400, 500, 600, 700, 800},
+}
+
+
+def parse_google_font_weights(font_css: str) -> dict[str, set[int]]:
+    if not font_css:
+        return {}
+    out: dict[str, set[int]] = {}
+    for m in re.finditer(r"family=([^&]+)", font_css):
+        spec = m.group(1)
+        fam_raw, _, axis = spec.partition(":")
+        fam = re.sub(r"\+", " ", fam_raw).strip().lower()
+        weights: set[int] = set()
+        if not axis:
+            weights.add(400)
+        else:
+            axis_key, _, vals = axis.partition("@")
+            if "wght" not in axis_key:
+                weights.add(400)
+            else:
+                for tok in vals.split(";"):
+                    w_part = tok.split(",")[-1]
+                    if ".." in w_part:
+                        lo, hi = w_part.split("..", 1)
+                        if lo.isdigit() and hi.isdigit():
+                            for w in range(int(lo), int(hi) + 1, 100):
+                                weights.add(w)
+                    elif w_part.isdigit():
+                        weights.add(int(w_part))
+        out.setdefault(fam, set()).update(weights or {400})
+    return out
+
+
+def check_font_weights(meta: dict, body: str, errors: list[str], warnings: list[str]) -> None:
+    loaded = parse_google_font_weights(meta.get("font_css", ""))
+    # Verify font_css doesn't request non-existent weights for known restricted fonts
+    for fam, ws in loaded.items():
+        if fam in KNOWN_FONT_WEIGHTS:
+            bad = sorted(ws - KNOWN_FONT_WEIGHTS[fam])
+            if bad:
+                errors.append(
+                    f"font_css requests unsupported weight(s) {bad} for `{fam}` "
+                    f"(native weights: {sorted(KNOWN_FONT_WEIGHTS[fam])}) — causes faux bold / broken load"
+                )
+
+    # Check ```type rows for unloaded or unsupported weights
+    for block in re.finditer(r"^```type\n(.*?)^```", body, re.S | re.M):
+        for line in block.group(1).strip().splitlines():
+            parts = [p.strip() for p in line.split("|")]
+            if len(parts) < 3:
+                continue
+            role, fam_spec, w_raw = parts[0], parts[1], parts[2]
+            fam = fam_spec.split(",")[0].strip().strip("'\"").lower()
+            w_digits = re.sub(r"[^0-9]", "", w_raw)
+            if not w_digits:
+                continue
+            w = int(w_digits)
+            if fam in KNOWN_FONT_WEIGHTS and w not in KNOWN_FONT_WEIGHTS[fam]:
+                errors.append(
+                    f"Type scale `{role}` uses weight {w} for `{fam}`, which only ships "
+                    f"{sorted(KNOWN_FONT_WEIGHTS[fam])} — triggers blurred faux bold"
+                )
+            elif fam in loaded and w not in loaded[fam]:
+                errors.append(
+                    f"Type scale `{role}` uses weight {w} for `{fam}`, but font_css only loads {sorted(loaded[fam])}"
+                )
+
+    # Check inline HTML styles for font-family + font-weight mismatches
+    for m in re.finditer(r'style=["\']([^"\']+)["\']', body):
+        st = m.group(1)
+        fm = re.search(r"font-family\s*:\s*([^;]+)", st, re.I)
+        wm = re.search(r"font-weight\s*:\s*(\d{3})", st, re.I)
+        if fm and wm:
+            fam = fm.group(1).split(",")[0].strip().strip("'\"").lower()
+            w = int(wm.group(1))
+            if fam in KNOWN_FONT_WEIGHTS and w not in KNOWN_FONT_WEIGHTS[fam]:
+                errors.append(
+                    f"Inline style uses font-weight:{w} on `{fam}` (native weights: {sorted(KNOWN_FONT_WEIGHTS[fam])})"
+                )
+            elif fam in loaded and w not in loaded[fam]:
+                warnings.append(
+                    f"Inline style uses font-weight:{w} on `{fam}`, but font_css only loads {sorted(loaded[fam])}"
+                )
+
 
 def split_front_matter(text: str) -> tuple[dict, str]:
     meta: dict[str, str] = {}
@@ -164,6 +260,9 @@ def main():
                 warnings.append(f"SVG missing viewBox: `{ref}`")
             if re.search(r"<text[\s>]", svg_txt, re.I):
                 warnings.append(f"SVG contains live <text> (convert to outlined paths): `{ref}`")
+
+    # 6. Font-weight & faux-synthesis hygiene
+    check_font_weights(meta, body, errors, warnings)
 
     # Report
     print(f"Brand Guide Audit — {guide_path.name}")

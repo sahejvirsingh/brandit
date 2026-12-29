@@ -2,6 +2,13 @@
 
 All notable changes to this repository are documented here.
 
+## 2.4.0
+
+- Expanded `references/04-typography.md` with a 5-point typeface selection framework, brand/product archetype guidance, a 28-face curated catalog with native weight ranges (including full-weight monospace guidance for `IBM Plex Mono`, `JetBrains Mono`, `Source Code Pro`, and `DM Mono`), and faux-bold prevention rules.
+- Added automated font-weight and faux-synthesis checks in `scripts/audit_guide.py` (validating Google Fonts `font_css` requests, `type` blocks, and inline styles against native weights).
+- Updated `scripts/build.py` and `templates/site/style.css` to resolve native heading weights (`--font-head-weight`, `--font-head-semi`), expose `--font-mono`, and enforce `font-synthesis: none` so single-weight or restricted fonts are never faux-bolded.
+- Added typography classification and font-weight hygiene checks to `references/examples.md` and `references/qa-checklist.md`.
+
 ## 2.3.0
 
 - Packaged `brandit` as a standalone multi-agent skills repository with Claude Code / Codex / Copilot plugin manifests (`.claude-plugin/`) and `skills.sh` compatibility.

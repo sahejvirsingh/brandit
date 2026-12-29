@@ -799,6 +799,62 @@ def render_cover(meta):
     )
 
 
+SINGLE_WEIGHT_FONTS = {
+    "instrument serif", "bebas neue", "archivo black",
+    "ramaraja", "tenor sans", "gfs didot", "anton",
+}
+
+
+def parse_google_font_weights(font_css):
+    """Return {lowercase_family: sorted_weights_list} parsed from a Google Fonts CSS2 URL."""
+    if not font_css:
+        return {}
+    out = {}
+    for m in re.finditer(r"family=([^&]+)", font_css):
+        spec = m.group(1)
+        fam_raw, _, axis = spec.partition(":")
+        fam = re.sub(r"\+", " ", fam_raw).strip().lower()
+        weights = set()
+        if not axis:
+            weights.add(400)
+        else:
+            axis_key, _, vals = axis.partition("@")
+            if "wght" not in axis_key:
+                weights.add(400)
+            else:
+                for tok in vals.split(";"):
+                    w_part = tok.split(",")[-1]
+                    if ".." in w_part:
+                        lo, hi = w_part.split("..", 1)
+                        if lo.isdigit() and hi.isdigit():
+                            for w in range(int(lo), int(hi) + 1, 100):
+                                weights.add(w)
+                    elif w_part.isdigit():
+                        weights.add(int(w_part))
+        if not weights:
+            weights.add(400)
+        out[fam] = sorted(out.get(fam, []) + list(weights))
+    return {k: sorted(set(v)) for k, v in out.items()}
+
+
+def resolve_heading_weights(meta):
+    """Pick native heading weights so single-weight or max-600 fonts are never faux-bolded."""
+    if meta.get("heading_weight"):
+        w = int(re.sub(r"[^0-9]", "", meta["heading_weight"]) or 700)
+        return w, min(w, 600)
+    head_raw = meta.get("heading_font", "")
+    primary = head_raw.split(",")[0].strip().strip("'\"").lower()
+    if primary in SINGLE_WEIGHT_FONTS:
+        return 400, 400
+    loaded = parse_google_font_weights(meta.get("font_css", ""))
+    if primary in loaded:
+        ws = loaded[primary]
+        bold_w = 700 if 700 in ws else max(w for w in ws if w <= 700) if any(w <= 700 for w in ws) else ws[0]
+        semi_w = 600 if 600 in ws else max((w for w in ws if w <= 600), default=ws[0])
+        return bold_w, semi_w
+    return 700, 600
+
+
 def page(meta, title, nav_html, content, toc_html="", css_href="style.css", extra_class=""):
     tpl = (TEMPLATE_DIR / "page.html").read_text(encoding="utf-8")
     logo = meta.get("logo_out", "")
@@ -810,12 +866,16 @@ def page(meta, title, nav_html, content, toc_html="", css_href="style.css", extr
     paper = meta.get("paper", "#FFFFFF")
     brand_fg = pick_on_color(primary)
     brand_link = accessible_link_color(primary, paper)
+    head_w, head_semi = resolve_heading_weights(meta)
+    mono_font = meta.get("mono_font", 'ui-monospace, "SFMono-Regular", Consolas, monospace')
     vars_css = (
         f"{local_font_css}\n"
         f":root{{--brand:{primary};--brand-fg:{brand_fg};--brand-link:{brand_link};"
         f"--ink:{ink};--paper:{paper};"
         f"--font-head:{meta.get('heading_font', 'system-ui, sans-serif')};"
-        f"--font-body:{meta.get('body_font', 'system-ui, sans-serif')}}}"
+        f"--font-head-weight:{head_w};--font-head-semi:{head_semi};"
+        f"--font-body:{meta.get('body_font', 'system-ui, sans-serif')};"
+        f"--font-mono:{mono_font}}}"
     )
     repl = {
         "{{title}}": esc(title),
