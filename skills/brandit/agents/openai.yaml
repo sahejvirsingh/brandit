@@ -1,0 +1,9 @@
+interface:
+  display_name: "Brandit"
+  short_description: "Build brand worlds and production-ready brand style guides"
+  icon_small: "./assets/brandit-icon-small.png"
+  icon_large: "./assets/brandit-icon-large.png"
+  brand_color: "#111111"
+  default_prompt: "Use $brandit to build a complete brand world and style guide."
+policy:
+  allow_implicit_invocation: true

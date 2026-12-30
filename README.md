@@ -1,4 +1,12 @@
-# Brandit
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/brandit-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/brandit-logo-light.png">
+    <img alt="Brandit logo" src="./assets/brandit-logo-light.png" width="96" height="96">
+  </picture>
+</p>
+
+<h1 align="center">Brandit</h1>
 
 An agent skill for building complete **brand worlds** and **production-ready brand style guides**—from scratch, by documenting an existing brand, or during a refresh.
 
